@@ -1,0 +1,72 @@
+<!DOCTYPE html>           <!-- Diz ao navegador que esse arquivo é um documento HTML moderno -->
+<html lang="pt-br">       <!-- Informa que a linguagem principal do site é português do Brasil -->  
+<head>
+<meta charset="UTF-8">    <!-- Permite usar acentos e caracteres especiais corretamente -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">     <!-- Faz o site se ajustar ao tamanho da tela do celular ou computador -->
+<title>EcoQuiz</title>                      <!-- Nome do jogo no navegador -->      
+<link rel="stylesheet" href="style.css">    <!-- Importa o arquivo de estilos que deixa tudo bonito -->
+</head>
+<body>
+ 
+<!-- TELA INICIAL -->
+<div id="startScreen" class="screen">      <!-- Caixa da tela inicial do jogo -->
+    <h1>EcoQuiz</h1>                       <!-- Nome do jogo -->
+    <p class="lead">Teste seus Conhecimentos e Aprenda a Proteger a Natureza!</p> <!--Frase de efeito -->
+    <button id="startBtn" class="btn">Iniciar</button>  <!--Botão de Iniciar -->
+</div>
+ 
+<!-- TELA DO JOGO -->
+<div id="gameScreen" class="screen hidden">    <!-- Tela onde o jogo acontece; começa escondida por causa da classe "hidden" -->
+    <div class="top-bar">                      <!-- Barra superior com vidas, pontos e tempo -->
+        <div id="lives">❤️❤️❤️</div>          <!-- Mostra quantas vidas o jogador tem -->
+        <div>Pontos: <span id="scoreValue">0</span></div>     <!-- Mostra a pontuação atual -->
+        <div id="timerCircle">                                <!-- Relógio circular da contagem regressiva -->
+            <svg width="60" height="60">                      <!-- Desenho do círculo com SVG -->
+                <circle cx="30" cy="30" r="26" class="bg"></circle>         <!-- Círculo de fundo do timer -->
+                <circle cx="30" cy="30" r="26" class="progress"></circle>   <!-- Círculo que diminui mostrando o tempo acabando -->
+            </svg>
+            <span id="timeLeft">10</span>       <!-- O número que mostra os segundos restantes -->
+        </div>
+    </div>
+ 
+    <div class="question-box">                  <!-- Caixa onde a pergunta aparece -->
+        <div id="questionText">Pergunta aqui...</div>       <!-- Texto da pergunta -->
+        <div class="answers">                   <!-- Área onde ficam os botões das respostas -->
+            <button class="answer"><span class="letter">A:</span></button>
+            <button class="answer"><span class="letter">B:</span></button>
+            <button class="answer"><span class="letter">C:</span></button>
+            <button class="answer"><span class="letter">D:</span></button>  <!-- Botões das alternativas A, B, C e D -->
+        </div>
+    </div>
+ 
+    <div class="controls">                     <!-- Botões de controle do jogo -->
+        <button id="nextBtn" class="btn secondary" disabled>Próxima</button>   <!-- Botão para ir para a próxima pergunta (começa desativado) -->
+        <button id="endBtn" class="btn secondary">Encerrar</button>            <!-- Botão para desistir e encerrar o jogo -->
+    </div>
+</div>
+ 
+<!-- GAME OVER -->                                 <!--Tela fim de jogo -->
+<div id="gameOverScreen" class="overlay hidden">   <!-- Tela que aparece quando o jogador perde, começa escondida -->
+    <div class="gameover-box">                     <!-- Caixa central da tela de game over -->
+        <h1 class="gameover-title">GAME OVER</h1>  <!-- Título de fim de jogo -->
+        <p class="gameover-sub"></p>               <!-- Texto mostrando mensagem final -->
+        <button id="restartBtn">Recomeçar</button> <!-- Botão para reiniciar o jogo -->
+    </div>
+</div>
+ 
+<!-- VITÓRIA -->                                   <!--Tela para vitória do jogo -->
+<div id="winScreen" class="overlay hidden">        <!-- Tela exibida quando o jogador vence -->
+    <div class="gameover-box">                     <!-- Caixa central igual à do game over -->
+        <h1 class="gameover-title">PARABÉNS!</h1>  <!-- Título de vitória -->
+        <p class="gameover-sub">Você venceu! Cada ação sua faz a diferença pelo planeta!</p>  <!-- Mensagem positiva de vitória -->
+        <p>Pontos finais: <span id="finalScore">0</span></p>   <!-- Mostra a pontuação total do jogador -->
+        <button id="restartWinBtn">Recomeçar</button>          <!-- Botão para jogar novamente -->
+    </div>
+</div>
+ 
+<!-- Áudio -->                                       <!--Onde vai a música do jogo -->
+<audio id="gameMusic" src="Arquivos/musica de fundo.mp3" preload="auto" loop></audio>   <!-- Música do jogo, carregada automaticamente e em repetição -->
+<script src="script.js"></script>                    <!-- Arquivo JavaScript que controla toda a lógica do jogo -->
+</body>
+</html>
+ 
